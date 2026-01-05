@@ -1,0 +1,516 @@
+<!DOCTYPE html><html><head><style>body { margin: 0; }
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-family: system-ui;
+  gap: 1rem;
+}
+h1 { font-size: 2.5rem; }
+button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  background: white;
+  color: #667eea;
+  font-weight: bold;
+  cursor: pointer;
+}
+#num { font-size: 3rem; font-weight: bold; }</style></head><body><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍰 Doce Tentação - Bolos Premium Artesanais</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary: #FF1493;
+            --secondary: #FF69B4;
+            --accent: #FFC0CB;
+            --gold: #FFD700;
+            --bg: linear-gradient(-45deg, #FFB6C1, #FF69B4, #FF1493, #FFB6C1);
+            --card-bg: rgba(255,255,255,0.97);
+            --shadow: 0 25px 50px rgba(255,20,147,0.25);
+            --shadow-hover: 0 35px 70px rgba(255,20,147,0.4);
+            --text: #8B008B;
+            --white: #FFFFFF;
+            --glow: 0 0 30px rgba(255,105,180,0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(255,20,147,0.95), rgba(255,105,180,0.9));
+            color: var(--white);
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid rgba(255,215,0,0.3);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: sparkle 5s linear infinite;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .logo-main {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), #FFA500, var(--white), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255,215,0,0.9), 3px 3px 0 rgba(255,20,147,0.6);
+            margin-bottom: 0.5rem;
+            animation: logoGlow 3s ease-in-out infinite alternate, bounce 2s infinite;
+            letter-spacing: -3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-main::before {
+            content: '🍰';
+            position: absolute;
+            font-size: 3rem;
+            left: -110px;
+            top: 0;
+            animation: cakeFloat 4s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .logo-main::after {
+            content: '✨🍰✨';
+            position: absolute;
+            font-size: 1.8rem;
+            right: -80px;
+            top: -20px;
+            animation: sparkleFloat 2.5s ease-in-out infinite;
+        }
+
+        .logo-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--white), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(255,215,0,0.7);
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                text-shadow: 0 0 30px rgba(255,215,0,0.7), 0 0 60px rgba(255,20,147,0.5);
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 60px rgba(255,215,0,1), 0 0 90px rgba(255,20,147,0.9), 0 0 120px rgba(255,105,180,0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-25px) rotate(180deg); opacity: 1; }
+        }
+
+        @keyframes sparkle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        main { padding: 5rem 0; }
+
+        .experiencia {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,248,220,0.9));
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            box-shadow: var(--shadow);
+            border: 3px solid rgba(255,255,255,0.4);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 1.5s ease-out;
+        }
+
+        .experiencia::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .experiencia h2 {
+            font-size: 2.8rem;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .experiencia h2::before {
+            content: '💖🍰💖';
+            position: absolute;
+            left: -80px;
+            top: 0;
+            font-size: 2.2rem;
+            animation: heartBeat 2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.4); }
+            28% { transform: scale(1.2); }
+            42% { transform: scale(1.4); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .experiencia p {
+            font-size: 1.4rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            line-height: 1.9;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+
+        .experiencia .destaque {
+            font-size: 1.7rem;
+            background: linear-gradient(45deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .sabores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--card-bg), rgba(255,255,255,0.85));
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.7s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.03) rotateX(5deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.12) rotate(2deg);
+        }
+
+        .card-body {
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .card h3 {
+            font-size: 2.2rem;
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.2rem;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover h3 {
+            text-shadow: var(--glow);
+            transform: scale(1.1);
+        }
+
+        .card p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.92;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--primary), var(--gold));
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.5s ease;
+            box-shadow: 0 12px 25px rgba(255,20,147,0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 20px 40px rgba(255,20,147,0.6);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 -25px 50px rgba(255,20,147,0.3);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .logo-main { font-size: 3.2rem; }
+            .logo-main::before { font-size: 2.2rem; left: -80px; }
+            .logo-main::after { font-size: 1.4rem; right: -60px; }
+            .sabores { grid-template-columns: 1fr; gap: 2.5rem; }
+            .experiencia { padding: 2.5rem 2rem; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-12px) rotate(3deg); }
+            66% { transform: translateY(-6px) rotate(-3deg); }
+        }
+
+        .card:nth-child(1) { animation: float 7s ease-in-out infinite; }
+        .card:nth-child(2) { animation: float 7s ease-in-out infinite 1.2s; }
+        .card:nth-child(3) { animation: float 7s ease-in-out infinite 2.4s; }
+        .card:nth-child(4) { animation: float 7s ease-in-out infinite 3.6s; }
+        .card:nth-child(5) { animation: float 7s ease-in-out infinite 4.8s; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-main">Doce Tentação</div>
+                <div class="logo-subtitle">Bolos Artesanais Premium</div>
+            </div>
+            <p>Feitos com amor para momentos inesquecíveis ✨🍰✨</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="experiencia">
+                <h2>Minha Paixão por Bolos</h2>
+                <p><span class="destaque">10 anos</span> e gosto de fazer meus bolos com muito carinho e com muito amor. Esses bolos são <span class="destaque">a coisa mais deliciosa que você pode ver</span>, veja as opções:</p>
+            </section>
+
+            <section class="hero">
+                <h2>Nossos Sabores Exclusivos</h2>
+                <p>Descubra bolos irresistíveis, preparados com receitas secretas e os melhores ingredientes. Perfeito para qualquer ocasião especial!</p>
+            </section>
+
+            <section class="sabores">
+                <!-- FLORESTA NEGRA -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1612223886359-b7dc7e7a7933?w=800&auto=format&fit=crop" alt="Bolo Floresta Negra" loading="lazy">
+                    <div class="card-body">
+                        <h3>🍒 Floresta Negra</h3>
+                        <p>Clássico alemão com camadas de chocolate, chantilly e cerejas suculentas. [web:20]</p>
+                        <a href="https://wa.me/5511978745101" class="btn" target="_blank">🍰 Peça Agora</a>
+                    </div>
+                </div>
+
+                <!-- MARACUJÁ -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop" alt="Bolo de Maracujá" loading="lazy">
+                    <div class="card-body">
+                        <h3>🍈 Maracujá</h3>
+                        <p>Explosão de sabor azedinho com massa leve e recheio cremoso de maracujá. [web:21]</p>
+                        <a href="https://wa.me/5511978745101" class="btn" target="_blank">🍰 Peça Agora</a>
+                    </div>
+                </div>
+
+                <!-- MARACUJÁ COM NUTELLA -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1628258334169-d7210e2e297e?w=800&auto=format&fit=crop" alt="Bolo Maracujá com Nutella" loading="lazy">
+                    <div class="card-body">
+                        <h3>🍫 Maracujá com Nutella</h3>
+                        <p>Contraste perfeito: azedinho do maracujá com a cremosidade da Nutella. [web:22]</p>
+                        <a href="https://wa.me/5511978745101" class="btn" target="_blank">🍰 Peça Agora</a>
+                    </div>
+                </div>
+
+                <!-- NINHO COM NUTELLA -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop" alt="Bolo Ninho com Nutella" loading="lazy">
+                    <div class="card-body">
+                        <h3>🥛 Ninho com Nutella</h3>
+                        <p>Leite em pó Ninho recheado com Nutella para um bolo super cremoso. [web:23]</p>
+                        <a href="https://wa.me/5511978745101" class="btn" target="_blank">🍰 Peça Agora</a>
+                    </div>
+                </div>
+
+                <!-- ABACAXI COM CREME BELGA -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1567306226434-0ddeb7c98988?w=800&auto=format&fit=crop" alt="Bolo Abacaxi com Creme Belga" loading="lazy">
+                    <div class="card-body">
+                        <h3>🍍 Abacaxi com Creme Belga</h3>
+                        <p>Abacaxi fresco com creme de avelã belga, uma combinação tropical e indulgente. [web:24]</p>
+                        <a href="https://wa.me/5511978745101" class="btn" target="_blank">🍰 Peça Agora</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            🍰 Para pedir seu bolo consulte esse número 11 97874 5101 🍰
+        </div>
+    </footer>
+</body>
+</html><script>let n = 0;
+function contar() {
+  n++;
+  document.getElementById('num').textContent = n;
+}</script></body></html>
